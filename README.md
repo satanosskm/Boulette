@@ -76,7 +76,7 @@ npm install
 # Start local server (or just open index.html directly in a browser)
 ```
 
-Or simply double-click **`lancer_jeu.bat`** on Windows.
+Or simply play online here : https://boulette-beta.netlify.app/
 
 The game works as a **pure static site** — no backend required.
 
@@ -177,7 +177,7 @@ npm install
 # Démarrer (ou ouvrir index.html directement dans le navigateur)
 ```
 
-Ou double-cliquer sur **`lancer_jeu.bat`** sous Windows.
+Ou jouer en ligne ici : https://boulette-beta.netlify.app/
 
 Le jeu fonctionne comme un **site statique pur** — aucun backend requis.
 
