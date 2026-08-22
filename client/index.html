@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Boulette - Archipelago Roguelite</title>
+  <link rel="stylesheet" href="./style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <div id="app">
+    <header class="header-container">
+      <div class="header-titles">
+        <h1>Boulette</h1>
+        <p class="subtitle">50 meters to glory. One paper ball at a time.</p>
+      </div>
+      <button id="mute-btn" class="mute-btn" title="Toggle Sound">🔊</button>
+    </header>
+
+    <div class="main-layout">
+      <div class="game-column">
+        <div class="stats-grid">
+          <div id="ap-status" class="ap-status">
+            <span id="ap-status-dot-top" class="status-dot"></span> <span id="ap-status-text-top">Disconnected</span>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Distance</div>
+            <div id="dist-val" class="stat-value">1m</div>
+            <div id="cp-val" class="stat-sub">Checkpoint: 1m</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">LIVES</div>
+            <div id="balls-val" class="stat-value">1/1</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">Record</div>
+            <div id="best-val" class="stat-value">0m</div>
+          </div>
+        </div>
+
+        <div class="card inventory-card">
+          <h2 class="card-title">INVENTORY</h2>
+          <div id="inventory-grid" class="inventory-grid">
+            <div class="inv-item" data-tooltip="Strength: Slows down vertical gauge">
+              <span class="inv-icon">🏋️</span> <span id="inv-strength" class="inv-count">0/6</span>
+            </div>
+            <div class="inv-item" data-tooltip="Precision: Slows down horizontal gauge">
+              <span class="inv-icon">🎯</span> <span id="inv-precision" class="inv-count">0/6</span>
+            </div>
+            <div class="inv-item" data-tooltip="Gravity: Increases vertical gauge size">
+              <span class="inv-icon">🌌</span> <span id="inv-gravity" class="inv-count">0/6</span>
+            </div>
+            <div class="inv-item" data-tooltip="Lynx: Increases horizontal gauge size">
+              <span class="inv-icon">👁️</span> <span id="inv-lynx" class="inv-count">0/6</span>
+            </div>
+            <div class="inv-item" data-tooltip="Luck: Success chance in yellow zone">
+              <span class="inv-icon">🍀</span> <span id="inv-luck" class="inv-count">0/6</span>
+            </div>
+            <div class="inv-item" data-tooltip="Checkpoint: Restarts at higher level (10m, 20m, 30m, 40m)">
+              <span class="inv-icon">🚩</span> <span id="inv-checkpoint" class="inv-count">0/4</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card" style="position: relative;">
+          <div id="menu-overlay" class="menu-overlay">
+            <h2 style="margin-top: 0;">Ready for the challenge?</h2>
+            <p>Choose your mode to start</p>
+            <div style="display: flex; gap: 1rem; margin-top: 1.5rem; flex-wrap: wrap; justify-content: center;">
+              <button onclick="document.getElementById('solo-btn').click()" style="padding: 0.75rem 1.5rem;">Solo
+                Mode</button>
+              <button onclick="document.getElementById('ap-host').focus()"
+                style="background: rgba(255,255,255,0.1); color: var(--text-secondary); padding: 0.75rem 1.5rem;">Archipelago</button>
+            </div>
+          </div>
+
+          <div id="game-container" class="game-container">
+            <div class="gauge gauge-vertical" style="background: var(--danger);">
+              <div id="strength-yellow" class="target-zone yellow-zone" style="height: 120px; top: 90px; width: 100%;">
+              </div>
+              <div id="strength-green" class="target-zone green-zone" style="height: 60px; top: 120px; width: 100%;">
+              </div>
+              <div id="strength-cursor" class="cursor cursor-v" style="top: 0%;"></div>
+            </div>
+            <div class="gauge gauge-horizontal" style="background: var(--danger);">
+              <div id="precision-yellow" class="target-zone yellow-zone"
+                style="width: 120px; left: 90px; height: 100%;"></div>
+              <div id="precision-green" class="target-zone green-zone" style="width: 60px; left: 120px; height: 100%;">
+              </div>
+              <div id="precision-cursor" class="cursor cursor-h" style="left: 0%;"></div>
+            </div>
+            <div id="paper-ball" class="paper-ball"><span style="font-size: 20px;">📄</span></div>
+            <div id="basket" class="basket" style="position: absolute; top: 50px; font-size: 40px;">🗑️</div>
+          </div>
+
+          <div style="display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;">
+            <button id="throw-btn" disabled>Choose Mode...</button>
+            <button id="reset-btn" style="background: rgba(255,255,255,0.1); color: var(--text-secondary);">Reset
+              Run</button>
+            <button id="solo-btn" style="background: var(--accent); color: white;">Solo Mode</button>
+          </div>
+
+          <div id="msg-overlay" class="msg-overlay">
+            <div id="msg-content" class="msg-content"></div>
+          </div>
+        </div>
+
+        <div id="solo-badge"
+          style="display: none; margin-top: 1rem; background: var(--accent); padding: 0.25rem 1rem; border-radius: 2rem; font-size: 0.8rem; font-weight: bold;">
+          SOLO MODE ACTIVE</div>
+      </div>
+
+      <div class="side-column">
+        <div class="card chat-card">
+          <h2 class="card-title">ACTIVITY LOG</h2>
+          <div id="chat-log" class="chat-log">
+            <div class="log-entry system">Initializing...</div>
+          </div>
+        </div>
+
+        <div class="card ap-card">
+          <h3>Archipelago</h3>
+          <div style="margin-bottom: 1rem;">
+            <span id="ap-status-dot" class="status-indicator status-disconnected"></span>
+            <span id="ap-status-text">Disconnected</span>
+          </div>
+          <div style="display: flex; flex-direction: column; gap: 0.5rem;">
+            <label for="ap-host">Host (address:port)</label>
+            <input type="text" id="ap-host" placeholder="archipelago.gg:38281">
+
+            <label for="ap-slot">Slot Name</label>
+            <input type="text" id="ap-slot" placeholder="Player1">
+
+            <label for="ap-pass">Password (optional)</label>
+            <input type="password" id="ap-pass" placeholder="password">
+            <button id="connect-btn">Connect</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+
+</html>
