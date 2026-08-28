@@ -1,4 +1,4 @@
-[https://boulette-beta.netlify.app/](https://bouletteap.netlify.app/)
+https://bouletteap.netlify.app/
  
 # 🗑️ Boulette
 
@@ -78,7 +78,7 @@ npm install
 # Start local server (or just open index.html directly in a browser)
 ```
 
-Or simply play online here : [https://boulette-beta.netlify.app/](https://bouletteap.netlify.app/)
+Or simply play online here : https://bouletteap.netlify.app/
 
 The game works as a **pure static site** — no backend required.
 
@@ -179,7 +179,7 @@ npm install
 # Démarrer (ou ouvrir index.html directement dans le navigateur)
 ```
 
-Ou jouer en ligne ici : [https://boulette-beta.netlify.app/](https://bouletteap.netlify.app/)
+Ou jouer en ligne ici : https://bouletteap.netlify.app/
 
 Le jeu fonctionne comme un **site statique pur** — aucun backend requis.
 
